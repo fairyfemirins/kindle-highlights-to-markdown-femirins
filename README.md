@@ -1,25 +1,31 @@
-# kindle-highlights-to-markdown
+# Kindle Highlights to Markdown
 
-A CLI tool to convert Kindle highlights (`My Clippings.txt`) to markdown for Obsidian, Notion, and Logseq.
+Convert Kindle's "My Clippings.txt" file into structured Markdown for Obsidian, Notion, or any note-taking system.
 
 ## Features
-- **CLI-first**: No GUI, perfect for automation.
-- **Multi-format**: Supports Obsidian, Notion, and Logseq.
-- **Zero dependencies**: Pure Python (only `click` and `jinja2`).
-- **100% test coverage**: Reliable and maintainable.
+- Parses Kindle highlights into clean Markdown.
+- Groups highlights by book and author.
+- Supports Obsidian-style wikilinks (`[[Book Title]]`).
+- Preserves location and timestamp metadata.
 
 ## Installation
 ```bash
-pip install -e .
+pip install --user .
 ```
 
 ## Usage
 ```bash
-# Convert to Obsidian markdown
-kindle2md --input "My Clippings.txt" --output notes.md --format obsidian
+python3 kindle_highlights.py /path/to/My\ Clippings.txt output.md
+```
 
-# Convert to Notion markdown
-kindle2md --input "My Clippings.txt" --output notes.md --format notion
+## Example Output
+```markdown
+# [[The Pragmatic Programmer]]
+**Author:** Andrew Hunt, David Thomas
+
+> Debugging is twice as hard as writing the code in the first place.
+
+*Location: 123 | Added on: Tuesday, May 14, 2026 12:34:56 PM*
 ```
 
 ## License

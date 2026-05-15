@@ -1,31 +1,34 @@
-# kindle2md: Design Document
+# Design Document: Kindle Highlights to Markdown
 
-## 1. Problem Statement
-Kindle users need a way to convert their highlights (`My Clippings.txt`) into structured markdown for note-taking apps like Obsidian, Notion, and Logseq. Existing tools are GUI-based or lack multi-format support.
+## Problem
+Kindle users lack a simple way to export highlights to structured formats like Markdown. The default "My Clippings.txt" file is poorly structured and difficult to integrate with note-taking systems.
 
-## 2. Architecture
-```
-[My Clippings.txt] → [Parser] → [Exporter] → [Markdown]
-```
+## Solution
+A Python CLI tool that:
+1. Parses "My Clippings.txt" into a structured dictionary.
+2. Generates Markdown with book titles, authors, and highlights.
+3. Supports Obsidian-style wikilinks for cross-referencing.
 
-### 2.1 Components
-- **Parser**: Extracts highlights, metadata, and organizes them into `Book` and `Highlight` objects.
-- **Exporter**: Uses Jinja2 templates to generate markdown for Obsidian, Notion, and Logseq.
-- **CLI**: Provides a user-friendly interface for conversion.
+## Architecture
+1. **Parser**:
+   - Splits entries by Kindle's `==========` separator.
+   - Uses regex to extract book title, author, location, and timestamp.
+   - Handles edge cases (empty files, malformed entries).
 
-### 2.2 Data Flow
-1. Parse `My Clippings.txt` into `Book` objects.
-2. Render markdown using Jinja2 templates.
-3. Save output to a file.
+2. **Markdown Generator**:
+   - Writes book titles as headers (`# [[Book Title]]`).
+   - Formats highlights as blockquotes.
+   - Preserves metadata (location, timestamp).
 
-## 3. Implementation Details
-- **Parser**: Uses regex to split entries and extract metadata.
-- **Exporter**: Jinja2 templates for Obsidian, Notion, and Logseq.
-- **CLI**: Built with `click` for argument parsing.
+## Edge Cases
+- Books without authors (fallback to "Unknown Author").
+- Malformed entries (skipped gracefully).
+- Unicode characters (handled via `utf-8-sig`).
 
-## 4. Future Work
-- Add support for more formats (e.g., Roam Research).
-- Improve error handling for malformed `My Clippings.txt`.
+## Future Extensions
+- JSON output for programmatic use.
+- Notion API integration.
+- Anki deck generation.
 
-## 5. License
+## License
 MIT
